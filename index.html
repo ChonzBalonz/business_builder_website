@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buson — Business Consulting</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#0b2c50',
+              accent: '#ff6a6a',
+              brandYellow: '#f4b400',
+              dark: '#111827',
+              charcoal: '#1f2937',
+            },
+            fontFamily: {
+              sans: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            },
+            boxShadow: {
+              subtle: '0 10px 30px -12px rgba(0,0,0,0.08)',
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+      html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+      /* Continuous rightward marquee for logo carousel */
+      .marquee{display:flex;width:max-content;animation:marquee-right 45s linear infinite;}
+      .marquee:hover{animation-play-state:paused}
+      @keyframes marquee-right{0%{transform:translateX(-50%)}100%{transform:translateX(0)}}
+      @media (prefers-reduced-motion: reduce){.marquee{animation:none}}
+    </style>
+  </head>
+  <body class="font-sans text-slate-800">
+    <!-- Top info bar -->
+    <div class="bg-primary text-white text-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between py-2">
+          <div class="hidden md:flex items-center gap-6 opacity-90">
+            <div class="flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 10.5-7.5 10.5S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+              <span> 65/A, 17th floor, Kings land, New York</span>
+            </div>
+            <div class="hidden lg:flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25H4.5a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5H4.5a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.5a2.25 2.25 0 01-2.26 0l-7.5-4.5A2.25 2.25 0 012.25 6.993V6.75" /></svg>
+              <span> info@consulting.com</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <a href="#" class="hover:text-accent transition-colors" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M19 0h-14C2.239 0 0 2.239 0 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5V5c0-2.761-2.239-5-5-5zM8 19H5V9h3v10zM6.5 7.732A1.768 1.768 0 116.5 4.2a1.768 1.768 0 010 3.532zM20 19h-3v-5.357c0-1.277-.025-2.922-1.781-2.922-1.783 0-2.055 1.394-2.055 2.833V19h-3V9h2.881v1.367h.041c.401-.761 1.379-1.562 2.839-1.562 3.037 0 3.6 2.001 3.6 4.602V19z"/></svg></a>
+            <a href="#" class="hover:text-accent transition-colors" aria-label="Twitter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M24 4.557a9.83 9.83 0 01-2.828.775 4.932 4.932 0 002.165-2.724 9.864 9.864 0 01-3.127 1.195 4.916 4.916 0 00-8.384 4.482A13.944 13.944 0 011.671 3.149a4.916 4.916 0 001.523 6.562 4.897 4.897 0 01-2.229-.616c-.054 2.281 1.581 4.415 3.949 4.89a4.935 4.935 0 01-2.224.084 4.918 4.918 0 004.59 3.417A9.867 9.867 0 010 19.54a13.94 13.94 0 007.548 2.212c9.142 0 14.307-7.721 13.995-14.646A9.936 9.936 0 0024 4.557z"/></svg></a>
+            <a href="#" class="hover:text-accent transition-colors" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M22.675 0h-21.35C.595 0 0 .595 0 1.326v21.348C0 23.404.595 24 1.326 24h11.495v-9.294H9.691V11.01h3.13V8.414c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.796.715-1.796 1.763v2.317h3.588l-.467 3.696h-3.121V24h6.116C23.404 24 24 23.404 24 22.674V1.326C24 .595 23.404 0 22.675 0z"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header x-data="{ open:false }" class="bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/70 sticky top-0 z-40 shadow-subtle">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between py-4">
+          <a href="#" class="flex items-center gap-2">
+            <span class="text-2xl md:text-3xl font-extrabold tracking-tight text-primary">Buson</span>
+            <span class="w-2 h-2 rounded-full bg-accent mt-2"></span>
+          </a>
+          <nav class="hidden lg:flex items-center gap-8">
+            <a href="#" class="text-primary font-medium">Home</a>
+            <a href="#about" class="text-slate-600 hover:text-primary transition">About</a>
+            <div class="relative group">
+              <button class="inline-flex items-center text-slate-600 hover:text-primary transition">
+                Services
+                <svg class="w-4 h-4 ml-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <!-- Mega dropdown -->
+              <div class="absolute left-1/2 -translate-x-1/2 mt-6 z-50 hidden group-hover:block group-focus-within:block">
+                <div class="w-[960px] max-w-[90vw] bg-white border border-slate-200 rounded-xl shadow-xl p-6">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Card 1 -->
+                    <a href="#" class="block rounded-lg border border-slate-200 p-5 hover:shadow-md hover:-translate-y-0.5 transition transform">
+                      <div class="flex items-start gap-3">
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-yellow-100 text-brandYellow">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M13 2.05v4.02a7.002 7.002 0 015.95 5.95h4.02C22.401 6.522 17.478 1.599 11.97 2.05H13z"/><path d="M11 2.05c-5.5.45-10 5.03-10 10.5C1 18.299 5.701 23 11.5 23 16.97 23 21.55 18.5 22 13h-4a7 7 0 11-7-7V2.05z"/></svg>
+                        </span>
+                        <div>
+                          <h3 class="font-semibold text-slate-900">Growth Strategy</h3>
+                          <p class="mt-1 text-sm text-slate-600">Market positioning, GTM plans, and scalable operating models.</p>
+                        </div>
+                      </div>
+                    </a>
+                    <!-- Card 2 -->
+                    <a href="#" class="block rounded-lg border border-slate-200 p-5 hover:shadow-md hover:-translate-y-0.5 transition transform">
+                      <div class="flex items-start gap-3">
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-yellow-100 text-brandYellow">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zm1 9V7h-2v7h6v-2h-4z"/></svg>
+                        </span>
+                        <div>
+                          <h3 class="font-semibold text-slate-900">Process Optimization</h3>
+                          <p class="mt-1 text-sm text-slate-600">Lean operations, automation, and KPI frameworks.</p>
+                        </div>
+                      </div>
+                    </a>
+                    <!-- Card 3 -->
+                    <a href="#" class="block rounded-lg border border-slate-200 p-5 hover:shadow-md hover:-translate-y-0.5 transition transform">
+                      <div class="flex items-start gap-3">
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-yellow-100 text-brandYellow">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M3 5a2 2 0 012-2h3l2 2h9a2 2 0 012 2v2H3V5z"/><path d="M3 10h18v7a2 2 0 01-2 2H5a2 2 0 01-2-2v-7z"/></svg>
+                        </span>
+                        <div>
+                          <h3 class="font-semibold text-slate-900">Digital Transformation</h3>
+                          <p class="mt-1 text-sm text-slate-600">Cloud adoption, data platforms, and modern tooling.</p>
+                        </div>
+                      </div>
+                    </a>
+                    <!-- Card 4 -->
+                    <a href="#" class="block rounded-lg border border-slate-200 p-5 hover:shadow-md hover:-translate-y-0.5 transition transform">
+                      <div class="flex items-start gap-3">
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-yellow-100 text-brandYellow">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.66 6.597L12 22l-6.82-4.825a12.083 12.083 0 01.66-6.597L12 14z"/></svg>
+                        </span>
+                        <div>
+                          <h3 class="font-semibold text-slate-900">Brand & Positioning</h3>
+                          <p class="mt-1 text-sm text-slate-600">Messaging, identity systems, and customer journeys.</p>
+                        </div>
+                      </div>
+                    </a>
+                    <!-- Card 5 -->
+                    <a href="#" class="block rounded-lg border border-slate-200 p-5 hover:shadow-md hover:-translate-y-0.5 transition transform">
+                      <div class="flex items-start gap-3">
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-yellow-100 text-brandYellow">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M3 12a9 9 0 1018 0A9 9 0 003 12zm9-5a5 5 0 110 10 5 5 0 010-10z"/></svg>
+                        </span>
+                        <div>
+                          <h3 class="font-semibold text-slate-900">Sales Enablement</h3>
+                          <p class="mt-1 text-sm text-slate-600">Playbooks, CRM tuning, and performance coaching.</p>
+                        </div>
+                      </div>
+                    </a>
+                    <!-- Card 6 -->
+                    <a href="#" class="block rounded-lg border border-slate-200 p-5 hover:shadow-md hover:-translate-y-0.5 transition transform">
+                      <div class="flex items-start gap-3">
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-yellow-100 text-brandYellow">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M12 6v12m6-6H6"/></svg>
+                        </span>
+                        <div>
+                          <h3 class="font-semibold text-slate-900">Financial Planning</h3>
+                          <p class="mt-1 text-sm text-slate-600">Forecasting, pricing strategy, and unit economics.</p>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <a href="#" class="text-slate-600 hover:text-primary transition">Cases</a>
+            <a href="#" class="text-slate-600 hover:text-primary transition">Blog</a>
+            <div class="relative group">
+              <button class="inline-flex items-center text-slate-600 hover:text-primary transition">Pages<svg class="w-4 h-4 ml-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+              <div class="absolute left-0 mt-3 hidden group-hover:block bg-white border border-slate-200 rounded-md shadow-lg min-w-[180px]">
+                <a href="#" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">Team</a>
+                <a href="#" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">Pricing</a>
+                <a href="#" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">FAQ</a>
+              </div>
+            </div>
+          </nav>
+          <div class="hidden lg:flex"><a href="#" class="inline-flex items-center justify-center px-6 py-3 rounded-md bg-accent text-white font-semibold shadow hover:opacity-90 transition">Contact Now</a></div>
+          <button @click="open = !open" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-slate-200 text-slate-600">
+            <svg x-show="!open" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg x-show="open" x-cloak xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div x-show="open" x-collapse x-cloak class="lg:hidden pb-4">
+          <nav class="grid gap-2">
+            <a href="#" class="px-3 py-2 rounded-md bg-slate-50 text-primary font-medium">Home</a>
+            <a href="#about" class="px-3 py-2 rounded-md hover:bg-slate-50">About</a>
+            <a href="#" class="px-3 py-2 rounded-md hover:bg-slate-50">Services</a>
+            <a href="#" class="px-3 py-2 rounded-md hover:bg-slate-50">Cases</a>
+            <a href="#" class="px-3 py-2 rounded-md hover:bg-slate-50">Blog</a>
+            <a href="#" class="mt-2 inline-flex items-center justify-center px-4 py-2 rounded-md bg-accent text-white font-semibold">Contact Now</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero (with parallax) -->
+    <section class="relative" x-data="parallax()" x-ref="hero" x-init="init()" @scroll.window="onScroll">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center py-10 lg:py-16">
+          <div class="lg:col-span-6 will-change-transform" :style="`transform: translateY(${textOffsetY}px)`">
+            <p class="uppercase tracking-widest text-accent font-semibold">Welcome to Buson</p>
+            <h1 class="mt-3 text-primary font-extrabold leading-[1.1] text-4xl sm:text-5xl lg:text-6xl">We help you <span class="block">to grow your</span><span class="block">business</span></h1>
+            <p class="mt-5 max-w-xl text-slate-600">We deliver strategic solutions that empower companies to scale, innovate, and outperform their goals.</p>
+            <div class="mt-8"><a href="#about" class="inline-flex items-center justify-center px-7 py-3.5 rounded-md bg-accent text-white font-semibold shadow hover:opacity-90 transition">Learn More</a></div>
+          </div>
+          <div class="lg:col-span-6 relative will-change-transform" :style="`transform: translateY(${imageOffsetY}px)`">
+            <div class="relative rounded-xl overflow-hidden shadow-subtle">
+              <img src="https://images.unsplash.com/photo-1520880867055-1e30d1cb001c?q=80&w=1920&auto=format&fit=crop" alt="Business people collaborating" class="w-full h-[380px] sm:h-[460px] object-cover object-center" />
+              <div class="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-white to-transparent"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-white via-white to-slate-50"></div>
+    </section>
+
+    <!-- Clients carousel -->
+    <section class="relative bg-white py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between mb-8">
+          <h3 class="text-xl sm:text-2xl font-semibold text-primary">Brands we've helped grow</h3>
+          <span class="text-slate-500 text-sm">Hover to pause</span>
+        </div>
+      </div>
+      <!-- Edge fade masks -->
+      <div class="absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-white to-transparent pointer-events-none"></div>
+      <div class="absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-white to-transparent pointer-events-none"></div>
+      <div class="overflow-hidden">
+        <!-- Track duplicated for seamless loop -->
+        <div class="marquee">
+          <div class="flex gap-10 sm:gap-14 px-6">
+            <!-- Set 1 -->
+            <img class="h-12 sm:h-14 object-contain grayscale hover:grayscale-0 transition" src="https://logos-world.net/wp-content/uploads/2020/04/IBM-Logo.png" alt="IBM"/>
+            <img class="h-12 sm:h-14 object-contain grayscale hover:grayscale-0 transition" src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google"/>
+            <img class="h-12 sm:h-14 object-contain grayscale hover:grayscale-0 transition" src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon"/>
+            <img class="h-12 sm:h-14 object-contain grayscale hover:grayscale-0 transition" src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft"/>
+            <img class="h-12 sm:h-14 object-contain grayscale hover:grayscale-0 transition" src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix"/>
+            <img class="h-12 sm:h-14 object-contain grayscale hover:grayscale-0 transition" src="https://upload.wikimedia.org/wikipedia/commons/0/02/Target_logo.svg" alt="Target"/>
+            <img class="h-12 sm:h-14 object-contain grayscale hover:grayscale-0 transition" src="https://upload.wikimedia.org/wikipedia/commons/5/51/Intel_logo_%282020%2C_light_blue%29.svg" alt="Intel"/>
+            <!-- Set 2 (duplicate) -->
+            <img class="h-12 sm:h-14 object-contain grayscale hover:grayscale-0 transition" src="https://logos-world.net/wp-content/uploads/2020/04/IBM-Logo.png" alt="IBM"/>
+            <img class="h-12 sm:h-14 object-contain grayscale hover:grayscale-0 transition" src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google"/>
+            <img class="h-12 sm:h-14 object-contain grayscale hover:grayscale-0 transition" src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon"/>
+            <img class="h-12 sm:h-14 object-contain grayscale hover:grayscale-0 transition" src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft"/>
+            <img class="h-12 sm:h-14 object-contain grayscale hover:grayscale-0 transition" src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix"/>
+            <img class="h-12 sm:h-14 object-contain grayscale hover:grayscale-0 transition" src="https://upload.wikimedia.org/wikipedia/commons/0/02/Target_logo.svg" alt="Target"/>
+            <img class="h-12 sm:h-14 object-contain grayscale hover:grayscale-0 transition" src="https://upload.wikimedia.org/wikipedia/commons/5/51/Intel_logo_%282020%2C_light_blue%29.svg" alt="Intel"/>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us (dark) with focus+zoom on scroll) -->
+    <section id="about" class="relative overflow-hidden" x-data="aboutFX()" x-ref="aboutSection" x-init="init()" @scroll.passive.window="onScroll">
+      <div class="absolute inset-0 bg-charcoal"></div>
+      <!-- FX wrapper -->
+      <div x-ref="fx" class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24" style="transform: scale(var(--fx-scale,.96)); filter: blur(var(--fx-blur,12px)) brightness(var(--fx-bright,.95)); opacity: var(--fx-opacity,.7); transform-origin: center top; will-change: transform, filter, opacity;">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Left copy -->
+          <div class="lg:col-span-5">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white">About Us</h2>
+            <p class="mt-4 text-slate-300 leading-relaxed">
+              Safe, comprehensive, and transparent. We craft human‑centered
+              strategies that transform businesses for tomorrow. Our team blends
+              data with domain expertise to unlock sustainable growth.
+            </p>
+            <p class="mt-4 text-slate-400">
+              We believe technology should elevate fundamental value — not mask
+              it. That belief guides everything we build.
+            </p>
+          </div>
+
+          <!-- Middle image card -->
+          <div class="lg:col-span-3">
+            <div class="rounded-xl overflow-hidden ring-1 ring-white/10 shadow-xl">
+              <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=1200&auto=format&fit=crop" alt="Team chatting" class="h-80 w-full object-cover" />
+            </div>
+          </div>
+
+          <!-- Right decorative coins -->
+          <div class="lg:col-span-4 relative min-h-[320px]">
+            <!-- coin 1 -->
+            <span class="absolute right-10 top-10 block w-20 h-20 rounded-full" style="background: radial-gradient(closest-side, #ffd24d, #f4b400 70%, #a66f00); box-shadow:0 10px 30px rgba(244,180,0,.35);"></span>
+            <!-- coin 2 -->
+            <span class="absolute right-24 top-28 block w-28 h-28 rounded-full" style="background: radial-gradient(closest-side, #ffe48a, #f4b400 70%, #a66f00); transform: rotate(-18deg); box-shadow:0 12px 40px rgba(244,180,0,.35);"></span>
+            <!-- coin 3 (small) -->
+            <span class="absolute right-3 top-40 block w-12 h-12 rounded-full" style="background: radial-gradient(closest-side, #fff1b3, #f4b400 70%, #a66f00);"></span>
+          </div>
+        </div>
+
+        <!-- Stats row -->
+        <div x-data="stats()" x-init="observe($el)" class="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div class="rounded-lg border border-white/10 bg-white/5 px-6 py-6">
+            <p class="text-slate-400">Number Of Customers</p>
+            <p class="mt-2 text-3xl font-extrabold text-brandYellow" x-text="format(customers)"></p>
+          </div>
+          <div class="rounded-lg border border-white/10 bg-white/5 px-6 py-6">
+            <p class="text-slate-400">Established Year</p>
+            <p class="mt-2 text-3xl font-extrabold text-brandYellow" x-text="format(years)"></p>
+          </div>
+          <div class="rounded-lg border border-white/10 bg-white/5 px-6 py-6">
+            <p class="text-slate-400">Number Of Clients</p>
+            <p class="mt-2 text-3xl font-extrabold text-brandYellow" x-text="format(clients)"></p>
+          </div>
+        </div>
+      </div>
+      <!-- top light edge -->
+      <div class="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-white/10 to-transparent pointer-events-none"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 py-10 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="text-center text-sm text-slate-500">© <span id="year"></span> Buson Consulting. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      function stats(){
+        return {
+          customers: 0,
+          years: 0,
+          clients: 0,
+          hasStarted: false,
+          observe(root){
+            // Use IntersectionObserver to start counting when the stats wrap is visible
+            const observer = new IntersectionObserver((entries)=>{
+              entries.forEach(entry => {
+                if(entry.isIntersecting && !this.hasStarted){
+                  this.hasStarted = true;
+                  this.start();
+                  observer.disconnect();
+                }
+              })
+            }, { threshold: 0.35 });
+            observer.observe(root);
+          },
+          start(){
+            this.animate('customers', 20123, 1400);
+            this.animate('years', 1400, 1200);
+            this.animate('clients', 13560, 1400);
+          },
+          animate(key, target, duration){
+            const start = performance.now();
+            const step = (now)=>{
+              const progress = Math.min(1, (now - start) / duration);
+              this[key] = Math.floor(progress * target);
+              if(progress < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+          },
+          format(n){
+            return new Intl.NumberFormat().format(n);
+          }
+        }
+      }
+
+      // Simple parallax controller for the hero section
+      function parallax(){
+        return {
+          sectionTop: 0,
+          sectionHeight: 0,
+          imageOffsetY: 0,
+          textOffsetY: 0,
+          animationScheduled: false,
+          init(){
+            this.measure();
+            this.onScroll();
+            window.addEventListener('resize', () => { this.measure(); this.onScroll(); });
+          },
+          measure(){
+            const rect = this.$refs.hero.getBoundingClientRect();
+            this.sectionTop = window.scrollY + rect.top;
+            this.sectionHeight = rect.height || 1;
+          },
+          onScroll(){
+            if(this.animationScheduled) return;
+            this.animationScheduled = true;
+            requestAnimationFrame(() => {
+              const delta = window.scrollY - this.sectionTop; // how far scrolled past the hero top
+              // Move image slightly more than text for depth
+              this.imageOffsetY = Math.max(-60, Math.min(60, delta * 0.15));
+              this.textOffsetY = Math.max(-30, Math.min(30, delta * 0.08));
+              this.animationScheduled = false;
+            });
+          }
+        }
+      }
+
+      // About section focus + zoom effect controller
+      function aboutFX(){
+        return {
+          top: 0,
+          height: 1,
+          prefersReduced: false,
+          init(){
+            this.prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            this.measure();
+            this.onScroll();
+            window.addEventListener('resize', () => { this.measure(); this.onScroll(); });
+          },
+          measure(){
+            const rect = this.$refs.aboutSection.getBoundingClientRect();
+            this.top = window.scrollY + rect.top;
+            this.height = rect.height || 1;
+          },
+          onScroll(){
+            if(this.prefersReduced){
+              this.$refs.fx.style.setProperty('--fx-scale', '1');
+              this.$refs.fx.style.setProperty('--fx-blur', '0px');
+              this.$refs.fx.style.setProperty('--fx-bright', '1');
+              this.$refs.fx.style.setProperty('--fx-opacity', '1');
+              return;
+            }
+            // Re-measure each frame to account for late-loading images/layout shifts
+            const rect = this.$refs.aboutSection.getBoundingClientRect();
+            const vh = window.innerHeight || document.documentElement.clientHeight;
+            const elTop = rect.top;      // px from viewport top
+            const elHeight = rect.height || 1;
+            // Start effect slightly before the section enters
+            const startAt = vh * 0.85;
+            // Progress from when top is startAt px below top to fully past viewport
+            let t = (startAt - elTop) / (startAt + elHeight);
+            t = Math.max(0, Math.min(1, t));
+            const ease = (x) => 1 - Math.pow(1 - x, 3);
+            // Accelerate focus so it's sharp earlier (fully sharp by ~60% progress)
+            const focusRaw = (t - 0.15) / 0.45; // maps 0.15..0.60 -> 0..1
+            const focus = ease(Math.max(0, Math.min(1, focusRaw)));
+            const scale = 0.98 + 0.04 * focus; // 0.98 -> 1.02
+            const blur = 10 - 10 * focus;      // 10px -> 0px
+            const bright = 0.97 + 0.03 * focus;// 0.97 -> 1.0
+            const opacity = 0.85 + 0.15 * focus; // 0.85 -> 1.0
+            this.$refs.fx.style.setProperty('--fx-scale', scale.toFixed(3));
+            this.$refs.fx.style.setProperty('--fx-blur', blur.toFixed(2) + 'px');
+            this.$refs.fx.style.setProperty('--fx-bright', bright.toFixed(3));
+            this.$refs.fx.style.setProperty('--fx-opacity', opacity.toFixed(3));
+          }
+        }
+      }
+    </script>
+  </body>
+  </html>
+
